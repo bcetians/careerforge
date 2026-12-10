@@ -30,8 +30,8 @@ def get_or_create_ai_settings(user) -> AISettings:
     obj, _ = AISettings.objects.get_or_create(
         user=user,
         defaults={
-            "default_provider": AISettings.PROVIDER_GEMINI,
-            "default_model": get_default_model("gemini"),
+            "default_provider": AISettings.PROVIDER_GROQ,
+            "default_model": get_default_model("groq"),
         },
     )
     return obj
@@ -55,12 +55,12 @@ def resolve_user_provider_and_model(
             if not resolved_model:
                 resolved_model = (feature_map[feature_key].get("model") or "").strip()
         if not resolved_provider:
-            resolved_provider = (ai_prefs.default_provider or "gemini").strip().lower()
+            resolved_provider = (ai_prefs.default_provider or "groq").strip().lower()
         if not resolved_model and resolved_provider == ai_prefs.default_provider:
             resolved_model = (ai_prefs.default_model or "").strip()
 
     if not resolved_provider:
-        resolved_provider = "gemini"
+        resolved_provider = "groq"
     supported_for_provider = get_supported_models(resolved_provider)
     if not resolved_model or (
         supported_for_provider

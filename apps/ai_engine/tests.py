@@ -6,7 +6,7 @@ from django.urls import reverse
 from apps.ai_engine.adapters.base import AIProviderError
 from apps.ai_engine.catalog import get_supported_models
 from apps.ai_engine.models import AISettings
-from apps.ai_engine.services.manager import generate_structured
+from apps.ai_engine.services.manager import generate_structured, get_or_create_ai_settings
 from apps.resumes.forms import ResumeAnalyzeForm
 
 User = get_user_model()
@@ -138,3 +138,14 @@ class AIEngineTests(TestCase):
         prefs = AISettings.objects.get(user=self.user)
         self.assertEqual(prefs.default_provider, "groq")
         self.assertEqual(prefs.default_model, "openai/gpt-oss-120b")
+
+    def test_default_ai_provider_is_groq_for_new_users_and_guests(self):
+        new_user = User.objects.create_user(username="fresh_groq_user", password="Password123!")
+        prefs = get_or_create_ai_settings(new_user)
+        self.assertEqual(prefs.default_provider, AISettings.PROVIDER_GROQ)
+        self.assertEqual(prefs.default_model, "openai/gpt-oss-120b")
+
+        guest_client = self.client_class()
+        resp = guest_client.get(reverse("ai_settings"))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, '<option value="groq" selected>')

@@ -9,8 +9,8 @@ class AISettings(models.Model):
     PROVIDER_GROQ = "groq"
 
     PROVIDER_CHOICES = [
-        (PROVIDER_GEMINI, "Google Gemini"),
         (PROVIDER_GROQ, "Groq"),
+        (PROVIDER_GEMINI, "Google Gemini"),
     ]
 
     user = models.OneToOneField(
@@ -21,7 +21,7 @@ class AISettings(models.Model):
     default_provider = models.CharField(
         max_length=24,
         choices=PROVIDER_CHOICES,
-        default=PROVIDER_GEMINI,
+        default=PROVIDER_GROQ,
     )
     default_model = models.CharField(max_length=120, blank=True)
     per_feature_preferences = models.JSONField(default=dict, blank=True)

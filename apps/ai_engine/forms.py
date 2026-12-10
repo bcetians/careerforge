@@ -12,8 +12,8 @@ from apps.ai_engine.models import AISettings
 
 
 def all_model_choices() -> list[tuple[str, str]]:
-    """Combined valid choices across Gemini and Groq for server-side ChoiceField validation."""
-    return [("", "Auto (Recommended default for provider)")] + get_model_choices("gemini") + get_model_choices("groq")
+    """Combined valid choices across Groq and Gemini for server-side ChoiceField validation."""
+    return [("", "Auto (Recommended default for provider)")] + get_model_choices("groq") + get_model_choices("gemini")
 
 
 def provider_models_json() -> str:

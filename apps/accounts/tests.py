@@ -32,16 +32,16 @@ class AuthenticationAndOnboardingTests(TestCase):
         response = self.client.post(
             reverse("signup"),
             {
-                "username": "alice",
-                "first_name": "Alice",
-                "last_name": "Smith",
-                "email": "alice@example.com",
+                "username": "rishabhsahil",
+                "first_name": "Rishabh",
+                "last_name": "Kumar",
+                "email": "rishabhsahil@example.com",
                 "password1": "StrongPass123!",
                 "password2": "StrongPass123!",
             },
         )
         self.assertRedirects(response, reverse("onboarding"))
-        user = User.objects.get(username="alice")
+        user = User.objects.get(username="rishabhsahil")
         self.assertTrue(UserProfile.objects.filter(user=user).exists())
 
     def test_login_invalid_credentials_rejected(self):
@@ -204,9 +204,9 @@ class AuthenticationAndOnboardingTests(TestCase):
             reverse("signup"),
             {
                 "username": "emailuser",
-                "first_name": "Alex",
-                "last_name": "Roy",
-                "email": "alex.roy@example.com",
+                "first_name": "Vidya",
+                "last_name": "Kumari",
+                "email": "vidya.kumari@example.com",
                 "password1": "StrongPass123!",
                 "password2": "StrongPass123!",
             },
@@ -214,7 +214,7 @@ class AuthenticationAndOnboardingTests(TestCase):
         self.assertRedirects(resp, reverse("onboarding"))
         self.assertEqual(len(mail.outbox), 1)
         signup_msg = mail.outbox[0]
-        self.assertEqual(signup_msg.to, ["alex.roy@example.com"])
+        self.assertEqual(signup_msg.to, ["vidya.kumari@example.com"])
         self.assertIn("Rishabh Kumar", signup_msg.body)
         self.assertIn("https://instagram.com/rishabhsahill", signup_msg.body)
         html_alt = next(c for c, m in signup_msg.alternatives if m == "text/html")
@@ -226,9 +226,9 @@ class AuthenticationAndOnboardingTests(TestCase):
         self.client.post(
             reverse("profile_edit"),
             {
-                "first_name": "Alex",
-                "last_name": "Roy",
-                "email": "alex.roy@example.com",
+                "first_name": "vidya",
+                "last_name": "kumari",
+                "email": "vidya.kumari@example.com",
                 "headline": "Python Developer",
                 "location": "Durgapur",
                 "summary": "Backend engineer.",
@@ -243,7 +243,7 @@ class AuthenticationAndOnboardingTests(TestCase):
 
         # 3. Password reset email uses branded template with Rishabh Kumar Instagram link
         mail.outbox.clear()
-        self.client.post(reverse("password_reset"), {"email": "alex.roy@example.com"})
+        self.client.post(reverse("password_reset"), {"email": "vidya.kumari@example.com"})
         self.assertEqual(len(mail.outbox), 1)
         reset_msg = mail.outbox[0]
         self.assertIn("Rishabh Kumar", reset_msg.body)
