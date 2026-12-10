@@ -105,15 +105,23 @@ def render_resume_pdf_bytes(resume: Resume, template_id: str | None = None) -> t
   <style>
     @page {{
       size: A4;
-      margin: 15mm 16mm;
+      margin: 13mm 15mm;
     }}
     body {{
       margin: 0;
       padding: 0;
       font-family: {ctx['font_css']};
       color: #1d2939;
-      font-size: 10pt;
+      font-size: 9.8pt;
       line-height: 1.45;
+    }}
+    a {{
+      color: {ctx['accent_color']};
+      text-decoration: none;
+    }}
+    ul {{
+      margin-top: 3px;
+      margin-bottom: 0;
     }}
     .resume-entry {{
       page-break-inside: avoid;

@@ -400,12 +400,12 @@ def resume_upload_view(request):
                     profile.onboarding_status = UserProfile.ONBOARDING_EXISTING
                     profile.save(update_fields=["onboarding_status", "updated_at"])
 
-                if parsed.get("extraction_method") == "ocr":
+                if parsed.get("extraction_method") in ("ocr", "hybrid_ocr"):
                     messages.success(
                         request,
                         f'Uploaded "{resume.title}" and extracted text automatically using OCR.',
                     )
-                elif parsed.get("extraction_method") == "gemini_vision":
+                elif parsed.get("extraction_method") in ("gemini_vision", "hybrid_vision"):
                     messages.success(
                         request,
                         f'Uploaded "{resume.title}" and extracted text using AI Vision.',

@@ -46,9 +46,9 @@ class ProfileCrudAndOwnershipTests(TestCase):
         resp = self.client.post(
             reverse("profile_edit"),
             {
-                "first_name": "Alex",
-                "last_name": "Doe",
-                "email": "alex@example.com",
+                "first_name": "Rishabh",
+                "last_name": "Kumar",
+                "email": "rishabhsahil@example.com",
                 "headline": "Backend Developer",
                 "phone": "555-0100",
                 "location": "Bengaluru",
@@ -57,7 +57,7 @@ class ProfileCrudAndOwnershipTests(TestCase):
         )
         self.assertRedirects(resp, reverse("profile_detail"))
         self.user_a.refresh_from_db()
-        self.assertEqual(self.user_a.first_name, "Alex")
+        self.assertEqual(self.user_a.first_name, "Rishabh")
 
         # Education add/edit/delete
         self.client.post(

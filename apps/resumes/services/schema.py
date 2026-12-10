@@ -363,6 +363,16 @@ def resume_to_plain_text(resume: Resume) -> str:
                 lines.append(f"- {entry}")
 
     combined = "\n".join(lines).strip()
-    if len(combined) < 30 and resume.extracted_raw_text.strip():
-        return resume.extracted_raw_text.strip()
+    raw_text = (resume.extracted_raw_text or "").strip()
+    has_structured_body = bool(
+        basics.get("summary")
+        or content["experience"]
+        or content["projects"]
+        or content["education"]
+        or content["skills"]
+        or content["certifications"]
+        or content["achievements"]
+    )
+    if raw_text and (not has_structured_body or len(combined) < 30):
+        return raw_text
     return combined

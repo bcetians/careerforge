@@ -24,9 +24,9 @@ class ResumeBuilderAndEditorTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(
             username="builder",
-            first_name="Maya",
-            last_name="Rao",
-            email="maya@example.com",
+            first_name="Kaushki",
+            last_name="Raj",
+            email="kaushki@example.com",
             password="Password123!",
         )
         UserProfile.objects.create(
@@ -55,14 +55,14 @@ class ResumeBuilderAndEditorTests(TestCase):
         resp = self.client.post(
             reverse("resume_create"),
             {
-                "title": "Maya Software Resume",
+                "title": "Kaushki Software Resume",
                 "source_mode": "from_profile",
                 "selected_template": Resume.TEMPLATE_MODERN_MINIMAL,
             },
         )
         resume = Resume.objects.get(user=self.user)
         self.assertRedirects(resp, reverse("resume_detail", args=[resume.pk]))
-        self.assertEqual(resume.structured_content["basics"]["full_name"], "Maya Rao")
+        self.assertEqual(resume.structured_content["basics"]["full_name"], "Kaushki Raj")
         self.assertEqual(resume.structured_content["projects"][0]["title"], "TaskTracker")
         self.assertEqual(resume.versions.count(), 1)
 
@@ -87,9 +87,9 @@ class ResumeBuilderAndEditorTests(TestCase):
                 "title": "Editable Resume v2",
                 "selected_template": Resume.TEMPLATE_MODERN_MINIMAL,
                 "status": Resume.STATUS_ACTIVE,
-                "full_name": "Maya Rao",
+                "full_name": "Kaushki Raj",
                 "headline": "Backend Engineer",
-                "email": "maya@example.com",
+                "email": "kaushki@example.com",
                 "summary": "Updated summary",
                 "structured_payload": json.dumps(updated_payload),
                 "change_summary": "Focused on backend",
@@ -119,7 +119,7 @@ class ResumeBuilderAndEditorTests(TestCase):
         resume = Resume.objects.get(user=self.user)
         preview = self.client.get(reverse("resume_preview", args=[resume.pk]))
         self.assertEqual(preview.status_code, 200)
-        self.assertContains(preview, "Maya Rao")
+        self.assertContains(preview, "Kaushki Raj")
 
         # Other user gets 404 everywhere
         self.client.force_login(self.other_user)
@@ -158,21 +158,21 @@ class ResumeUploadParsingAndAnalysisTests(TestCase):
         UserProfile.objects.create(user=self.user, onboarding_status=UserProfile.ONBOARDING_EXISTING)
 
     def test_valid_pdf_and_docx_parsing(self):
-        pdf_bytes = _make_sample_pdf_bytes("Maya Rao\nmaya@example.com\nPython Django Developer with real project experience.")
+        pdf_bytes = _make_sample_pdf_bytes("Kaushki Raj\nkaushki@example.com\nPython Django Developer with real project experience.")
         pdf_file = SimpleUploadedFile("resume.pdf", pdf_bytes, content_type="application/pdf")
         parsed_pdf = parse_uploaded_resume(pdf_file)
         self.assertEqual(parsed_pdf["source_type"], "uploaded_pdf")
         self.assertFalse(parsed_pdf["is_scanned"])
-        self.assertIn("Maya Rao", parsed_pdf["text"])
+        self.assertIn("Kaushki Raj", parsed_pdf["text"])
 
         # Verify pure-Python pypdf fallback when PyMuPDF is unavailable/broken (e.g., PaaS env)
         with patch("apps.resumes.services.parsing._import_pymupdf", side_effect=ImportError("no pymupdf")):
             pdf_file.seek(0)
             fallback_pdf = parse_uploaded_resume(pdf_file)
             self.assertEqual(fallback_pdf["extraction_method"], "pypdf")
-            self.assertIn("Maya Rao", fallback_pdf["text"])
+            self.assertIn("Kaushki Raj", fallback_pdf["text"])
 
-        docx_bytes = _make_sample_docx_bytes("Maya Rao\nmaya@example.com\nBuilt Django web applications and SQL schemas.")
+        docx_bytes = _make_sample_docx_bytes("Kaushki Raj\nkaushki@example.com\nBuilt Django web applications and SQL schemas.")
         docx_file = SimpleUploadedFile(
             "resume.docx",
             docx_bytes,
@@ -229,7 +229,7 @@ class ResumeUploadParsingAndAnalysisTests(TestCase):
         resume = Resume.objects.create(
             user=self.user,
             title="Test Resume",
-            extracted_raw_text="Maya Rao\nPython Django SQL\nBuilt CareerForge workspace.",
+            extracted_raw_text="Kaushki Raj\nPython Django SQL\nBuilt CareerForge workspace.",
         )
 
         class MockSuccessAdapter:
@@ -293,13 +293,13 @@ class ResumeUploadParsingAndAnalysisTests(TestCase):
 
     def test_upload_view_end_to_end(self):
         self.client.force_login(self.user)
-        pdf_bytes = _make_sample_pdf_bytes("Maya Rao\nmaya@example.com\nPython Developer with Django experience.")
-        upload_file = SimpleUploadedFile("maya_cv.pdf", pdf_bytes, content_type="application/pdf")
-        resp = self.client.post(reverse("resume_upload"), {"title": "Maya Uploaded", "file": upload_file})
-        resume = Resume.objects.get(user=self.user, title="Maya Uploaded")
+        pdf_bytes = _make_sample_pdf_bytes("Kaushki Raj\nkaushki@example.com\nPython Developer with Django experience.")
+        upload_file = SimpleUploadedFile("Kaushki_cv.pdf", pdf_bytes, content_type="application/pdf")
+        resp = self.client.post(reverse("resume_upload"), {"title": "Kaushki Uploaded", "file": upload_file})
+        resume = Resume.objects.get(user=self.user, title="Kaushki Uploaded")
         self.assertRedirects(resp, reverse("resume_analyze", args=[resume.pk]))
         self.assertTrue(bool(resume.source_file))
-        self.assertNotIn("maya_cv.pdf", resume.source_file.name)  # safe server-side filename
+        self.assertNotIn("Kaushki_cv.pdf", resume.source_file.name)  # safe server-side filename
 
 
 class ResumeEnhancementTemplatesAndExportsTests(TestCase):
@@ -525,6 +525,109 @@ class ResumeEnhancementTemplatesAndExportsTests(TestCase):
         pdf_resp = self.client.get(reverse("resume_download_pdf", args=[self.resume.pk]))
         self.assertEqual(pdf_resp.status_code, 200)
         self.assertTrue(pdf_resp.content.startswith(b"%PDF"))
+
+    def test_uploaded_pdf_analysis_uses_full_extracted_text_not_only_basics(self):
+        from apps.resumes.services.schema import resume_to_plain_text
+
+        full_resume_text = (
+            "Rishabh Kumar\n"
+            "rishabhsahil2006@gmail.com | +91 9876543210\n"
+            "SKILLS\n"
+            "Python, Django, Flask, PostgreSQL, Redis, Docker\n"
+            "PROJECTS\n"
+            "CareerForge AI - Built resume analyzer, ATS scoring, and PDF generator in Django.\n"
+            "EDUCATION\n"
+            "B.Tech Computer Science Engineering (2026-2030)"
+        )
+        pdf_bytes = _make_sample_pdf_bytes(full_resume_text)
+        pdf_file = SimpleUploadedFile("rishabh.pdf", pdf_bytes, content_type="application/pdf")
+        parsed = parse_uploaded_resume(pdf_file)
+
+        resume = Resume.objects.create(
+            user=self.user,
+            title="Uploaded PDF Full Text",
+            source_type=Resume.SOURCE_PDF,
+            extracted_raw_text=parsed["text"],
+            structured_content=parsed["structured_content"],
+        )
+        # Basics alone exceed 30 chars, yet resume_to_plain_text MUST still preserve the full body
+        plain = resume_to_plain_text(resume)
+        self.assertIn("CareerForge AI", plain)
+        self.assertIn("PostgreSQL", plain)
+
+        captured_prompts = []
+
+        class CapturingAdapter:
+            def generate_json(self, prompt, model, timeout):
+                captured_prompts.append(prompt)
+                return json.dumps(
+                    {
+                        "overall_score": 82,
+                        "score_explanation": "Strong technical background.",
+                        "category_scores": {
+                            "ats_readability": 85,
+                            "summary": 75,
+                            "skills": 90,
+                            "experience": 75,
+                            "projects": 88,
+                            "education": 85,
+                            "formatting": 80,
+                        },
+                        "strengths": ["Strong Django & backend projects"],
+                        "issues": [],
+                        "keyword_observations": ["Python", "Django"],
+                        "missing_information_questions": [],
+                    }
+                )
+
+        with override_settings(GROQ_API_KEY="test-key"):
+            analysis = run_resume_analysis(
+                user=self.user,
+                resume=resume,
+                provider="groq",
+                model="openai/gpt-oss-120b",
+                adapter_override=CapturingAdapter(),
+            )
+        self.assertEqual(analysis.status, ResumeAnalysis.STATUS_COMPLETED)
+        self.assertIn("CareerForge AI", captured_prompts[0])
+        self.assertIn("PostgreSQL", captured_prompts[0])
+
+    def test_image_pdf_with_watermark_still_runs_ocr_and_vision_fallback_when_ocr_missing(self):
+        from PIL import Image, ImageDraw
+        import pymupdf
+
+        img = Image.new("RGB", (1100, 420), "white")
+        draw = ImageDraw.Draw(img)
+        draw.text(
+            (40, 40),
+            "Ananya Verma - Django Engineer\nSkills: Python, Django, REST API, SQL\nBuilt Resume Screener app.",
+            fill="black",
+        )
+        img_buf = io.BytesIO()
+        img.save(img_buf, format="PNG")
+
+        doc = pymupdf.open()
+        page = doc.new_page(width=1100, height=420)
+        page.insert_image(page.rect, stream=img_buf.getvalue())
+        # Simulate a 50+ char scanner watermark/footer inside an image-wrapped PDF
+        page.insert_text((40, 400), "Scanned with MobilePDF Converter Pro • Page 1 of 1")
+        watermarked_bytes = doc.tobytes()
+        doc.close()
+
+        f = SimpleUploadedFile("photo_resume.pdf", watermarked_bytes, content_type="application/pdf")
+        parsed = parse_uploaded_resume(f)
+        self.assertIn(parsed["extraction_method"], ("ocr", "hybrid_ocr", "gemini_vision", "hybrid_vision"))
+        self.assertIn("Ananya", parsed["text"])
+
+        # Simulate PaaS host without rapidocr_onnxruntime: must escalate to Gemini Vision cleanly
+        with patch("apps.resumes.services.parsing._get_ocr_engine", side_effect=ImportError("no rapidocr")), patch(
+            "apps.resumes.services.parsing._gemini_vision_pdf_extract",
+            return_value="Ananya Verma\nSkills: Python, Django, SQL\nExperience: Backend Intern at Acme Labs.",
+        ):
+            f.seek(0)
+            vision_parsed = parse_uploaded_resume(f)
+            self.assertIn(vision_parsed["extraction_method"], ("gemini_vision", "hybrid_vision"))
+            self.assertIn("Backend Intern", vision_parsed["text"])
 
 
 

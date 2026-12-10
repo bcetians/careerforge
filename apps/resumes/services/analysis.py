@@ -163,6 +163,28 @@ def run_resume_analysis(
 ) -> ResumeAnalysis:
     """Execute resume analysis through the shared AI engine and persist the record."""
     text = resume_to_plain_text(resume)
+
+    # Re-extract uploaded PDFs if stored extracted text was empty or incomplete (e.g., image PDF)
+    if len(text.strip()) < 150 and resume.source_file:
+        try:
+            name_lower = (resume.source_file.name or "").lower()
+            if name_lower.endswith(".pdf"):
+                from apps.resumes.services.parsing import extract_basic_structure, extract_pdf_text_universal
+
+                with resume.source_file.open("rb") as fh:
+                    raw_pdf = fh.read()
+                re_text, _ = extract_pdf_text_universal(raw_pdf)
+                if len(re_text.strip()) > len(text.strip()):
+                    resume.extracted_raw_text = re_text
+                    if not (resume.structured_content or {}).get("experience") and not (
+                        resume.structured_content or {}
+                    ).get("skills"):
+                        resume.structured_content = extract_basic_structure(re_text)
+                    resume.save(update_fields=["extracted_raw_text", "structured_content", "updated_at"])
+                    text = resume_to_plain_text(resume)
+        except Exception:
+            pass
+
     analysis = ResumeAnalysis.objects.create(
         user=user,
         resume=resume,
