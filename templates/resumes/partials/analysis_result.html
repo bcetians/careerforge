@@ -22,9 +22,24 @@
       <span class="alert__badge">{{ analysis.error_category|default:"Error" }}</span>
       <div class="alert__body">{{ analysis.error_message }}</div>
     </div>
-    <form method="post" action="{% url 'analysis_retry' analysis.pk %}">
+    <form method="post" action="{% url 'analysis_retry' analysis.pk %}" data-prevent-double-submit data-import-loading-form data-progress-target="#retry-analysis-progress-{{ analysis.pk }}">
       {% csrf_token %}
-      <button type="submit" class="btn btn--primary">Retry Analysis</button>
+      <button type="submit" class="btn btn--primary" data-loading-text="Retrying Analysis...">
+        <span class="btn-spinner" aria-hidden="true"></span>
+        <span data-btn-label>Retry Analysis</span>
+      </button>
+      <div id="retry-analysis-progress-{{ analysis.pk }}" class="import-progress-panel" role="status" aria-live="polite" hidden>
+        <div class="import-progress-head">
+          <span class="import-ring" aria-hidden="true"></span>
+          <div>
+            <strong>Re-running Resume Analysis...</strong>
+            <div class="muted" style="font-size: 0.84rem;">Analyzing extracted resume content and computing scores.</div>
+          </div>
+        </div>
+        <div class="import-progress-bar" aria-hidden="true">
+          <div class="import-progress-bar__fill"></div>
+        </div>
+      </div>
     </form>
   {% else %}
     <div class="well-inset" style="margin-bottom: var(--space-5);">
@@ -117,7 +132,7 @@
         Want an improved version of your resume based on this review? Optionally answer any question below to include real numbers or facts—or leave them blank to improve directly from your existing resume.
       </p>
 
-      <form method="post" action="{% url 'analysis_improve_resume' analysis.pk %}" data-prevent-double-submit>
+      <form method="post" action="{% url 'analysis_improve_resume' analysis.pk %}" data-prevent-double-submit data-import-loading-form data-progress-target="#improve-resume-progress-{{ analysis.pk }}" data-auto-reset-loading="10000">
         {% csrf_token %}
         {% if findings.missing_information_questions %}
           <div class="stack" style="margin-bottom: var(--space-4);">
@@ -162,14 +177,32 @@
         </div>
 
         <div class="flex-row">
-          <button type="submit" name="action_mode" value="download_pdf" class="btn btn--primary">
+          <button type="submit" name="action_mode" value="download_pdf" class="btn btn--primary" data-loading-text="Improving & Building PDF...">
             <span class="btn-spinner" aria-hidden="true"></span>
-            <span>Improve &amp; Download PDF</span>
+            <span data-btn-label>Improve &amp; Download PDF</span>
           </button>
-          <button type="submit" name="action_mode" value="preview" class="btn">
+          <button type="submit" name="action_mode" value="preview" class="btn" data-loading-text="Improving Resume...">
             <span class="btn-spinner" aria-hidden="true"></span>
-            <span>Improve &amp; Preview</span>
+            <span data-btn-label>Improve &amp; Preview</span>
           </button>
+        </div>
+
+        <div id="improve-resume-progress-{{ analysis.pk }}" class="import-progress-panel" role="status" aria-live="polite" hidden>
+          <div class="import-progress-head">
+            <span class="import-ring" aria-hidden="true"></span>
+            <div>
+              <strong>Generating Improved Resume...</strong>
+              <div class="muted" style="font-size: 0.84rem;">Applying review recommendations and formatting your resume template.</div>
+            </div>
+          </div>
+          <div class="import-progress-bar" aria-hidden="true">
+            <div class="import-progress-bar__fill"></div>
+          </div>
+          <div class="import-steps">
+            <span class="import-step is-active" data-import-step>1. Refining bullets &amp; structure</span>
+            <span class="import-step" data-import-step>2. Saving new resume version</span>
+            <span class="import-step" data-import-step>3. Rendering PDF / Preview</span>
+          </div>
         </div>
       </form>
     </section>

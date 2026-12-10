@@ -1,16 +1,17 @@
-<div style="font-family: Georgia, 'Times New Roman', serif; color: #111827; line-height: 1.46; font-size: 10.5pt;">
-  <div style="text-align: center; border-bottom: 1px solid #111827; padding-bottom: 10px; margin-bottom: 14px;">
-    <h1 style="margin: 0 0 4px 0; font-size: 20pt; font-weight: 700; letter-spacing: 0.03em;">
+<div style="font-family: Georgia, 'Times New Roman', serif; color: #111827; line-height: 1.46; font-size: 10.2pt;">
+  <div style="text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px;">
+    <h1 style="margin: 0 0 3px 0; font-size: 20.5pt; font-weight: 700; letter-spacing: 0.04em; color: #0f172a;">
       {{ content.basics.full_name|default:"YOUR NAME" }}
     </h1>
     {% if content.basics.headline %}
-      <div style="font-size: 10.5pt; color: #374151; margin-bottom: 4px;">{{ content.basics.headline }}</div>
+      <div style="font-size: 10.4pt; color: #374151; font-weight: 600; margin-bottom: 5px;">{{ content.basics.headline }}</div>
     {% endif %}
-    <div style="font-size: 9pt; color: #4b5563;">
+    <div style="font-size: 8.9pt; color: #4b5563;">
       {% if content.basics.email %}{{ content.basics.email }}{% endif %}
-      {% if content.basics.phone %} | {{ content.basics.phone }}{% endif %}
-      {% if content.basics.location %} | {{ content.basics.location }}{% endif %}
-      {% if content.basics.linkedin %} | {{ content.basics.linkedin }}{% endif %}
+      {% if content.basics.phone %} &nbsp;|&nbsp; {{ content.basics.phone }}{% endif %}
+      {% if content.basics.location %} &nbsp;|&nbsp; {{ content.basics.location }}{% endif %}
+      {% if content.basics.linkedin %} &nbsp;|&nbsp; {{ content.basics.linkedin }}{% endif %}
+      {% if content.basics.github %} &nbsp;|&nbsp; {{ content.basics.github }}{% endif %}
     </div>
   </div>
   {% include "resumes/pdf_templates/_sections_body.html" %}

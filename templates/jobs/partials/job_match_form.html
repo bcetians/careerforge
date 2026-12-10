@@ -13,6 +13,8 @@
       hx-swap="innerHTML"
       hx-indicator="#job-match-loading"
       data-prevent-double-submit
+      data-import-loading-form
+      data-progress-target="#job-match-loading"
       data-persist-draft
       novalidate>
   {% csrf_token %}
@@ -20,12 +22,27 @@
     {% include "components/form_field.html" with field=field %}
   {% endfor %}
   <div class="flex-row">
-    <button type="submit" class="btn btn--primary">
+    <button type="submit" class="btn btn--primary" data-loading-text="Matching Skills & JD...">
       <span class="btn-spinner" aria-hidden="true"></span>
-      <span>Run Job Match</span>
+      <span data-btn-label>Run Job Match</span>
     </button>
-    <span id="job-match-loading" class="htmx-indicator" role="status">
-      Comparing against job description... please wait.
-    </span>
+  </div>
+
+  <div id="job-match-loading" class="import-progress-panel htmx-indicator" role="status" aria-live="polite" hidden>
+    <div class="import-progress-head">
+      <span class="import-ring" aria-hidden="true"></span>
+      <div>
+        <strong>Matching your resume against this Job Description...</strong>
+        <div class="muted" style="font-size: 0.84rem;">Comparing verified skills, gaps, and role alignment.</div>
+      </div>
+    </div>
+    <div class="import-progress-bar" aria-hidden="true">
+      <div class="import-progress-bar__fill"></div>
+    </div>
+    <div class="import-steps">
+      <span class="import-step is-active" data-import-step>1. Parsing job requirements</span>
+      <span class="import-step" data-import-step>2. Matching profile &amp; resume skills</span>
+      <span class="import-step" data-import-step>3. Building gap &amp; fit report</span>
+    </div>
   </div>
 </form>

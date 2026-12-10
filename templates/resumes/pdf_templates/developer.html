@@ -1,18 +1,20 @@
 <div style="font-family: {{ font_css|default:'Helvetica, Arial, sans-serif' }}; color: #1e293b; line-height: 1.45; font-size: 10pt;">
-  <div style="border-left: 5px solid {{ accent_color|default:'#356b8c' }}; padding-left: 12px; margin-bottom: 14px;">
-    <h1 style="margin: 0 0 2px 0; font-size: 19pt; font-weight: 700; font-family: Consolas, 'Courier New', monospace;">
+  <div style="background-color: #f8fafc; border-left: 5px solid {{ accent_color|default:'#356b8c' }}; padding: 11px 14px; margin-bottom: 14px;">
+    <h1 style="margin: 0 0 2px 0; font-size: 19.5pt; font-weight: 700; color: #0f172a; font-family: Consolas, 'Courier New', monospace;">
       {{ content.basics.full_name|default:"Your Name" }}
     </h1>
     {% if content.basics.headline %}
-      <div style="font-size: 10.5pt; color: {{ accent_color|default:'#356b8c' }}; font-weight: 600;">
+      <div style="font-size: 10.4pt; color: {{ accent_color|default:'#356b8c' }}; font-weight: 600; margin-bottom: 5px;">
         {{ content.basics.headline }}
       </div>
     {% endif %}
-    <div style="font-size: 8.8pt; color: #475569; margin-top: 4px;">
-      {% if content.basics.github %}GitHub: {{ content.basics.github }}{% endif %}
-      {% if content.basics.linkedin %} • LinkedIn: {{ content.basics.linkedin }}{% endif %}
-      {% if content.basics.email %} • {{ content.basics.email }}{% endif %}
-      {% if content.basics.location %} • {{ content.basics.location }}{% endif %}
+    <div style="font-size: 8.7pt; color: #475569; line-height: 1.45;">
+      {% if content.basics.email %}{{ content.basics.email }}{% endif %}
+      {% if content.basics.phone %} &bull; {{ content.basics.phone }}{% endif %}
+      {% if content.basics.location %} &bull; {{ content.basics.location }}{% endif %}
+      {% if content.basics.github %}<br>GitHub: {{ content.basics.github }}{% endif %}
+      {% if content.basics.linkedin %} &bull; LinkedIn: {{ content.basics.linkedin }}{% endif %}
+      {% if content.basics.website %} &bull; {{ content.basics.website }}{% endif %}
     </div>
   </div>
   {% include "resumes/pdf_templates/_sections_body.html" %}

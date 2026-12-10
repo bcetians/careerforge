@@ -1,30 +1,30 @@
-<div style="font-family: {{ font_css|default:'Helvetica, Arial, sans-serif' }}; color: #1d2939; line-height: 1.48; font-size: 10.5pt;">
-  <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #cbd5e1; margin-bottom: 14px;">
+<div style="font-family: {{ font_css|default:'Helvetica, Arial, sans-serif' }}; color: #1d2939; line-height: 1.46; font-size: 10pt;">
+  <table style="width: 100%; border-collapse: collapse; border-bottom: 2px solid {{ accent_color|default:'#356b8c' }}; margin-bottom: 14px;">
     <tr>
       <td style="padding-bottom: 10px; vertical-align: top;">
-        <h1 style="margin: 0 0 4px 0; font-size: 20pt; font-weight: 700; color: #0f172a;">
+        <h1 style="margin: 0 0 3px 0; font-size: 21pt; font-weight: 700; color: #0f172a; letter-spacing: -0.01em;">
           {{ content.basics.full_name|default:"Your Name" }}
         </h1>
         {% if content.basics.headline %}
-          <div style="font-size: 11pt; color: {{ accent_color|default:'#356b8c' }}; font-weight: 600; margin-bottom: 5px;">
+          <div style="font-size: 10.8pt; color: {{ accent_color|default:'#356b8c' }}; font-weight: 600; margin-bottom: 6px;">
             {{ content.basics.headline }}
           </div>
         {% endif %}
-        <div style="font-size: 9pt; color: #475569;">
-          {% if content.basics.email %}{{ content.basics.email }}{% endif %}
-          {% if content.basics.phone %} • {{ content.basics.phone }}{% endif %}
-          {% if content.basics.location %} • {{ content.basics.location }}{% endif %}
-          {% if content.basics.linkedin %} • {{ content.basics.linkedin }}{% endif %}
-          {% if content.basics.github %} • {{ content.basics.github }}{% endif %}
-          {% if content.basics.website %} • {{ content.basics.website }}{% endif %}
+        <div style="font-size: 8.8pt; color: #475569; line-height: 1.5;">
+          {% if content.basics.email %}<strong>Email:</strong> {{ content.basics.email }}{% endif %}
+          {% if content.basics.phone %} &nbsp;|&nbsp; <strong>Phone:</strong> {{ content.basics.phone }}{% endif %}
+          {% if content.basics.location %} &nbsp;|&nbsp; {{ content.basics.location }}{% endif %}
+          {% if content.basics.linkedin %}<br><strong>LinkedIn:</strong> {{ content.basics.linkedin }}{% endif %}
+          {% if content.basics.github %} &nbsp;|&nbsp; <strong>GitHub:</strong> {{ content.basics.github }}{% endif %}
+          {% if content.basics.website %} &nbsp;|&nbsp; <strong>Web:</strong> {{ content.basics.website }}{% endif %}
         </div>
       </td>
       {% if resume.include_photo and resume.user.profile.photo %}
-        <td style="width: 68px; text-align: right; vertical-align: top; padding-bottom: 10px;">
+        <td style="width: 72px; text-align: right; vertical-align: top; padding-bottom: 10px;">
           {% if for_pdf and photo_data_uri %}
-            <img src="{{ photo_data_uri }}" alt="Photo" style="width: 58px; height: 58px; border-radius: 6px;">
+            <img src="{{ photo_data_uri }}" alt="Photo" style="width: 62px; height: 62px; border: 1.5px solid {{ accent_color|default:'#356b8c' }};">
           {% elif not for_pdf %}
-            <img src="{% url 'profile_photo' %}" alt="Photo" style="width: 58px; height: 58px; border-radius: 6px; object-fit: cover;">
+            <img src="{% url 'profile_photo' %}" alt="Photo" style="width: 62px; height: 62px; border-radius: 6px; border: 1.5px solid {{ accent_color|default:'#356b8c' }}; object-fit: cover;">
           {% endif %}
         </td>
       {% endif %}

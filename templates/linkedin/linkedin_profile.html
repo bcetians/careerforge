@@ -35,15 +35,27 @@
           <div class="alert__body">{{ li_profile.raw_imported_text|length }} characters extracted from your exported LinkedIn PDF.</div>
         </div>
       {% endif %}
-      <form method="post" action="{% url 'linkedin_analyze' li_profile.pk %}" data-prevent-double-submit>
+      <form method="post" action="{% url 'linkedin_analyze' li_profile.pk %}" data-prevent-double-submit data-import-loading-form data-progress-target="#linkedin-analyze-progress">
         {% csrf_token %}
         {% for field in analyze_form %}
           {% include "components/form_field.html" with field=field %}
         {% endfor %}
-        <button type="submit" class="btn btn--primary">
+        <button type="submit" class="btn btn--primary" data-loading-text="Optimizing LinkedIn...">
           <span class="btn-spinner" aria-hidden="true"></span>
-          <span>Optimize LinkedIn Content</span>
+          <span data-btn-label>Optimize LinkedIn Content</span>
         </button>
+        <div id="linkedin-analyze-progress" class="import-progress-panel" role="status" aria-live="polite" hidden>
+          <div class="import-progress-head">
+            <span class="import-ring" aria-hidden="true"></span>
+            <div>
+              <strong>Optimizing your LinkedIn copy...</strong>
+              <div class="muted" style="font-size: 0.84rem;">Generating headlines, About rewrite, and keyword tips.</div>
+            </div>
+          </div>
+          <div class="import-progress-bar" aria-hidden="true">
+            <div class="import-progress-bar__fill"></div>
+          </div>
+        </div>
       </form>
     </section>
 
@@ -70,13 +82,28 @@
     <section class="card">
       <h2>Content Studio (Post Draft)</h2>
       <p class="muted" style="font-size: 0.88rem;">Draft a LinkedIn post solely from facts you provide below.</p>
-      <form method="post">
+      <form method="post" data-prevent-double-submit data-import-loading-form data-progress-target="#linkedin-post-progress">
         {% csrf_token %}
         <input type="hidden" name="action" value="draft_post">
         {% for field in post_form %}
           {% include "components/form_field.html" with field=field %}
         {% endfor %}
-        <button type="submit" class="btn">Draft Factual Post</button>
+        <button type="submit" class="btn" data-loading-text="Drafting Post...">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span data-btn-label>Draft Factual Post</span>
+        </button>
+        <div id="linkedin-post-progress" class="import-progress-panel" role="status" aria-live="polite" hidden>
+          <div class="import-progress-head">
+            <span class="import-ring" aria-hidden="true"></span>
+            <div>
+              <strong>Drafting LinkedIn Post...</strong>
+              <div class="muted" style="font-size: 0.84rem;">Writing a clean post grounded in your factual notes.</div>
+            </div>
+          </div>
+          <div class="import-progress-bar" aria-hidden="true">
+            <div class="import-progress-bar__fill"></div>
+          </div>
+        </div>
       </form>
 
       {% if post_result and post_result.status == 'success' %}

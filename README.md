@@ -1,7 +1,7 @@
 # CareerForge AI
 
 **Your Career. Your Identity. AI Enhanced.**  
-Developed by **Rishabh Sahil** ([@rishabhsahill](https://instagram.com/rishabhsahill))
+Developed by **Rishabh Kumar** ([@rishabhsahill](https://instagram.com/rishabhsahill))
 
 CareerForge AI is a personal career workspace built with Django, Django Templates, HTMX, SQLite3, Django Sessions, and server-side Google Gemini / Groq adapters. It helps students, freshers, job seekers, and early-career professionals create, understand, improve, and tailor career documents without fabricating qualifications, metrics, or experience.
 

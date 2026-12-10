@@ -1,100 +1,141 @@
 {% for sec in section_order %}
   {% if sec == "summary" and content.basics.summary %}
-    <div style="margin-bottom: 12px;">
-      <h2 style="font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.08em; color: {{ accent_color }}; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">Summary</h2>
-      <p style="margin: 0;">{{ content.basics.summary }}</p>
+    <div class="resume-section" style="margin-bottom: 13px;">
+      <h2 style="font-size: 9.8pt; text-transform: uppercase; letter-spacing: 0.09em; color: {{ accent_color|default:'#356b8c' }}; border-bottom: 1.5px solid {{ accent_color|default:'#356b8c' }}; padding-bottom: 3px; margin: 0 0 6px 0; font-weight: 700;">Professional Summary</h2>
+      <p style="margin: 0; color: #334155; font-size: 9.8pt; line-height: 1.5;">{{ content.basics.summary }}</p>
     </div>
+
   {% elif sec == "experience" and content.experience %}
-    <div style="margin-bottom: 12px;">
-      <h2 style="font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.08em; color: {{ accent_color }}; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">Experience</h2>
+    <div class="resume-section" style="margin-bottom: 13px;">
+      <h2 style="font-size: 9.8pt; text-transform: uppercase; letter-spacing: 0.09em; color: {{ accent_color|default:'#356b8c' }}; border-bottom: 1.5px solid {{ accent_color|default:'#356b8c' }}; padding-bottom: 3px; margin: 0 0 7px 0; font-weight: 700;">Experience</h2>
       {% for exp in content.experience %}
         <div class="resume-entry" style="margin-bottom: 9px;">
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
-              <td style="font-weight: 700; padding: 0;">{{ exp.role }}{% if exp.company %} — {{ exp.company }}{% endif %}</td>
-              <td style="text-align: right; color: #64748b; font-size: 9pt; padding: 0;">{{ exp.start_date }}{% if exp.start_date and exp.end_date %} – {% endif %}{{ exp.end_date }}</td>
+              <td style="padding: 0; vertical-align: baseline;">
+                <strong style="font-size: 10.2pt; color: #0f172a;">{{ exp.role }}</strong>
+                {% if exp.company %}<span style="color: {{ accent_color|default:'#356b8c' }}; font-weight: 600;"> &bull; {{ exp.company }}</span>{% endif %}
+              </td>
+              <td style="text-align: right; color: #64748b; font-size: 8.8pt; padding: 0; white-space: nowrap; vertical-align: baseline;">
+                {{ exp.start_date }}{% if exp.start_date and exp.end_date %} &ndash; {% endif %}{{ exp.end_date }}
+              </td>
             </tr>
           </table>
           {% if exp.location or exp.employment_type %}
-            <div style="font-size: 9pt; color: #64748b;">{{ exp.location }}{% if exp.location and exp.employment_type %} • {% endif %}{{ exp.employment_type }}</div>
+            <div style="font-size: 8.8pt; color: #64748b; margin-top: 1px;">{{ exp.location }}{% if exp.location and exp.employment_type %} &bull; {% endif %}{{ exp.employment_type }}</div>
           {% endif %}
-          {% if exp.description %}<p style="margin: 3px 0;">{{ exp.description }}</p>{% endif %}
+          {% if exp.description %}<p style="margin: 3px 0 0 0; color: #334155; font-size: 9.6pt; line-height: 1.45;">{{ exp.description }}</p>{% endif %}
           {% if exp.bullets %}
-            <ul style="margin: 3px 0 0 18px; padding: 0;">
-              {% for b in exp.bullets %}<li>{{ b }}</li>{% endfor %}
+            <ul style="margin: 4px 0 0 16px; padding: 0; color: #334155; font-size: 9.5pt; line-height: 1.44;">
+              {% for b in exp.bullets %}<li style="margin-bottom: 2px;">{{ b }}</li>{% endfor %}
             </ul>
           {% endif %}
         </div>
       {% endfor %}
     </div>
+
   {% elif sec == "projects" and content.projects %}
-    <div style="margin-bottom: 12px;">
-      <h2 style="font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.08em; color: {{ accent_color }}; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">Projects</h2>
+    <div class="resume-section" style="margin-bottom: 13px;">
+      <h2 style="font-size: 9.8pt; text-transform: uppercase; letter-spacing: 0.09em; color: {{ accent_color|default:'#356b8c' }}; border-bottom: 1.5px solid {{ accent_color|default:'#356b8c' }}; padding-bottom: 3px; margin: 0 0 7px 0; font-weight: 700;">Projects</h2>
       {% for proj in content.projects %}
-        <div class="resume-entry" style="margin-bottom: 8px;">
-          <div>
-            <strong>{{ proj.title }}</strong>
-            {% if proj.technologies %}<span style="color: #64748b; font-size: 9pt;"> ({{ proj.technologies }})</span>{% endif %}
-            {% if proj.project_url %}<span style="color: {{ accent_color }}; font-size: 8.8pt;"> • {{ proj.project_url }}</span>{% endif %}
-          </div>
-          {% if proj.description %}<p style="margin: 2px 0;">{{ proj.description }}</p>{% endif %}
-          {% if proj.bullets %}
-            <ul style="margin: 2px 0 0 18px; padding: 0;">
-              {% for b in proj.bullets %}<li>{{ b }}</li>{% endfor %}
-            </ul>
-          {% endif %}
-        </div>
-      {% endfor %}
-    </div>
-  {% elif sec == "education" and content.education %}
-    <div style="margin-bottom: 12px;">
-      <h2 style="font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.08em; color: {{ accent_color }}; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">Education</h2>
-      {% for edu in content.education %}
-        <div class="resume-entry" style="margin-bottom: 7px;">
+        <div class="resume-entry" style="margin-bottom: 9px;">
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
-              <td style="font-weight: 700; padding: 0;">{{ edu.degree }}{% if edu.field_of_study %} in {{ edu.field_of_study }}{% endif %}</td>
-              <td style="text-align: right; color: #64748b; font-size: 9pt; padding: 0;">{{ edu.start_date }}{% if edu.start_date and edu.end_date %} – {% endif %}{{ edu.end_date }}</td>
+              <td style="padding: 0; vertical-align: baseline;">
+                <strong style="font-size: 10.1pt; color: #0f172a;">{{ proj.title }}</strong>
+                {% if proj.role %}<span style="color: #475569; font-size: 9pt;"> &mdash; {{ proj.role }}</span>{% endif %}
+                {% if proj.technologies %}
+                  <span style="background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; font-size: 8.3pt; padding: 1px 5px;">{{ proj.technologies }}</span>
+                {% endif %}
+              </td>
+              {% if proj.start_date or proj.end_date %}
+                <td style="text-align: right; color: #64748b; font-size: 8.8pt; padding: 0; white-space: nowrap; vertical-align: baseline;">
+                  {{ proj.start_date }}{% if proj.start_date and proj.end_date %} &ndash; {% endif %}{{ proj.end_date }}
+                </td>
+              {% endif %}
             </tr>
           </table>
-          <div>{{ edu.institution }}{% if edu.location %} • {{ edu.location }}{% endif %}{% if edu.grade %} • Grade: {{ edu.grade }}{% endif %}</div>
-          {% if edu.description %}<p style="margin: 2px 0;">{{ edu.description }}</p>{% endif %}
+          {% if proj.project_url %}
+            <div style="font-size: 8.6pt; color: {{ accent_color|default:'#356b8c' }}; margin-top: 1px;">
+              <a href="{{ proj.project_url }}" style="color: {{ accent_color|default:'#356b8c' }}; text-decoration: none;">{{ proj.project_url }}</a>
+            </div>
+          {% endif %}
+          {% if proj.description %}<p style="margin: 3px 0 0 0; color: #334155; font-size: 9.6pt; line-height: 1.45;">{{ proj.description }}</p>{% endif %}
+          {% if proj.bullets %}
+            <ul style="margin: 4px 0 0 16px; padding: 0; color: #334155; font-size: 9.5pt; line-height: 1.44;">
+              {% for b in proj.bullets %}<li style="margin-bottom: 2px;">{{ b }}</li>{% endfor %}
+            </ul>
+          {% endif %}
         </div>
       {% endfor %}
     </div>
-  {% elif sec == "skills" and content.skills %}
-    <div style="margin-bottom: 12px;">
-      <h2 style="font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.08em; color: {{ accent_color }}; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">Skills</h2>
-      <p style="margin: 0;">{% for sk in content.skills %}{{ sk.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+
+  {% elif sec == "education" and content.education %}
+    <div class="resume-section" style="margin-bottom: 13px;">
+      <h2 style="font-size: 9.8pt; text-transform: uppercase; letter-spacing: 0.09em; color: {{ accent_color|default:'#356b8c' }}; border-bottom: 1.5px solid {{ accent_color|default:'#356b8c' }}; padding-bottom: 3px; margin: 0 0 7px 0; font-weight: 700;">Education</h2>
+      {% for edu in content.education %}
+        <div class="resume-entry" style="margin-bottom: 8px;">
+          <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+              <td style="padding: 0; vertical-align: baseline;">
+                <strong style="font-size: 10pt; color: #0f172a;">{{ edu.degree }}{% if edu.field_of_study %} in {{ edu.field_of_study }}{% endif %}</strong>
+              </td>
+              <td style="text-align: right; color: #64748b; font-size: 8.8pt; padding: 0; white-space: nowrap; vertical-align: baseline;">
+                {{ edu.start_date }}{% if edu.start_date and edu.end_date %} &ndash; {% endif %}{{ edu.end_date }}
+              </td>
+            </tr>
+          </table>
+          <div style="font-size: 9.4pt; color: #334155;">
+            {{ edu.institution }}{% if edu.location %} &bull; {{ edu.location }}{% endif %}
+            {% if edu.grade %}<span style="color: {{ accent_color|default:'#356b8c' }}; font-weight: 600;"> &bull; Grade: {{ edu.grade }}</span>{% endif %}
+          </div>
+          {% if edu.description %}<p style="margin: 2px 0 0 0; color: #475569; font-size: 9.2pt;">{{ edu.description }}</p>{% endif %}
+        </div>
+      {% endfor %}
     </div>
+
+  {% elif sec == "skills" and content.skills %}
+    <div class="resume-section" style="margin-bottom: 13px;">
+      <h2 style="font-size: 9.8pt; text-transform: uppercase; letter-spacing: 0.09em; color: {{ accent_color|default:'#356b8c' }}; border-bottom: 1.5px solid {{ accent_color|default:'#356b8c' }}; padding-bottom: 3px; margin: 0 0 7px 0; font-weight: 700;">Technical &amp; Core Skills</h2>
+      <div style="font-size: 9.3pt; line-height: 1.65; color: #1e293b;">
+        {% for sk in content.skills %}<span style="background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 1px 6px; margin-right: 4px;">{{ sk.name }}</span>{% if not forloop.last %} {% endif %}{% endfor %}
+      </div>
+    </div>
+
   {% elif sec == "certifications" and content.certifications %}
-    <div style="margin-bottom: 12px;">
-      <h2 style="font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.08em; color: {{ accent_color }}; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">Certifications</h2>
-      <ul style="margin: 0 0 0 18px; padding: 0;">
+    <div class="resume-section" style="margin-bottom: 13px;">
+      <h2 style="font-size: 9.8pt; text-transform: uppercase; letter-spacing: 0.09em; color: {{ accent_color|default:'#356b8c' }}; border-bottom: 1.5px solid {{ accent_color|default:'#356b8c' }}; padding-bottom: 3px; margin: 0 0 7px 0; font-weight: 700;">Certifications</h2>
+      <ul style="margin: 0 0 0 16px; padding: 0; font-size: 9.4pt; color: #334155; line-height: 1.48;">
         {% for c in content.certifications %}
-          <li><strong>{{ c.name }}</strong>{% if c.issuer %} — {{ c.issuer }}{% endif %}{% if c.issue_date %} ({{ c.issue_date }}){% endif %}</li>
+          <li style="margin-bottom: 2px;">
+            <strong style="color: #0f172a;">{{ c.name }}</strong>{% if c.issuer %} &mdash; {{ c.issuer }}{% endif %}{% if c.issue_date %} <span style="color: #64748b; font-size: 8.8pt;">({{ c.issue_date }})</span>{% endif %}
+          </li>
         {% endfor %}
       </ul>
     </div>
+
   {% elif sec == "achievements" and content.achievements %}
-    <div style="margin-bottom: 12px;">
-      <h2 style="font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.08em; color: {{ accent_color }}; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">Achievements</h2>
-      <ul style="margin: 0 0 0 18px; padding: 0;">{% for item in content.achievements %}<li>{{ item }}</li>{% endfor %}</ul>
+    <div class="resume-section" style="margin-bottom: 13px;">
+      <h2 style="font-size: 9.8pt; text-transform: uppercase; letter-spacing: 0.09em; color: {{ accent_color|default:'#356b8c' }}; border-bottom: 1.5px solid {{ accent_color|default:'#356b8c' }}; padding-bottom: 3px; margin: 0 0 6px 0; font-weight: 700;">Achievements</h2>
+      <ul style="margin: 0 0 0 16px; padding: 0; font-size: 9.4pt; color: #334155; line-height: 1.45;">{% for item in content.achievements %}<li style="margin-bottom: 2px;">{{ item }}</li>{% endfor %}</ul>
     </div>
+
   {% elif sec == "volunteering" and content.volunteering %}
-    <div style="margin-bottom: 12px;">
-      <h2 style="font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.08em; color: {{ accent_color }}; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">Volunteering</h2>
-      <ul style="margin: 0 0 0 18px; padding: 0;">{% for item in content.volunteering %}<li>{{ item }}</li>{% endfor %}</ul>
+    <div class="resume-section" style="margin-bottom: 13px;">
+      <h2 style="font-size: 9.8pt; text-transform: uppercase; letter-spacing: 0.09em; color: {{ accent_color|default:'#356b8c' }}; border-bottom: 1.5px solid {{ accent_color|default:'#356b8c' }}; padding-bottom: 3px; margin: 0 0 6px 0; font-weight: 700;">Volunteering &amp; Leadership</h2>
+      <ul style="margin: 0 0 0 16px; padding: 0; font-size: 9.4pt; color: #334155; line-height: 1.45;">{% for item in content.volunteering %}<li style="margin-bottom: 2px;">{{ item }}</li>{% endfor %}</ul>
     </div>
+
   {% elif sec == "publications" and content.publications %}
-    <div style="margin-bottom: 12px;">
-      <h2 style="font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.08em; color: {{ accent_color }}; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">Publications</h2>
-      <ul style="margin: 0 0 0 18px; padding: 0;">{% for item in content.publications %}<li>{{ item }}</li>{% endfor %}</ul>
+    <div class="resume-section" style="margin-bottom: 13px;">
+      <h2 style="font-size: 9.8pt; text-transform: uppercase; letter-spacing: 0.09em; color: {{ accent_color|default:'#356b8c' }}; border-bottom: 1.5px solid {{ accent_color|default:'#356b8c' }}; padding-bottom: 3px; margin: 0 0 6px 0; font-weight: 700;">Publications</h2>
+      <ul style="margin: 0 0 0 16px; padding: 0; font-size: 9.4pt; color: #334155; line-height: 1.45;">{% for item in content.publications %}<li style="margin-bottom: 2px;">{{ item }}</li>{% endfor %}</ul>
     </div>
+
   {% elif sec == "languages" and content.languages %}
-    <div style="margin-bottom: 12px;">
-      <h2 style="font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.08em; color: {{ accent_color }}; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 0 0 6px 0;">Languages</h2>
-      <p style="margin: 0;">{{ content.languages|join:", " }}</p>
+    <div class="resume-section" style="margin-bottom: 10px;">
+      <h2 style="font-size: 9.8pt; text-transform: uppercase; letter-spacing: 0.09em; color: {{ accent_color|default:'#356b8c' }}; border-bottom: 1.5px solid {{ accent_color|default:'#356b8c' }}; padding-bottom: 3px; margin: 0 0 6px 0; font-weight: 700;">Languages</h2>
+      <p style="margin: 0; font-size: 9.4pt; color: #334155;">{{ content.languages|join:", " }}</p>
     </div>
   {% endif %}
 {% endfor %}

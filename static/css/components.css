@@ -403,6 +403,19 @@ input[type="radio"] {
   display: none;
 }
 
+.import-progress-panel.htmx-indicator {
+  display: none;
+  width: 100%;
+  font-weight: 400;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.htmx-request .import-progress-panel.htmx-indicator,
+.import-progress-panel.htmx-indicator.htmx-request {
+  display: block;
+}
+
 .import-progress-head {
   display: flex;
   align-items: center;

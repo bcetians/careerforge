@@ -13,18 +13,35 @@
       hx-swap="innerHTML"
       hx-indicator="#analysis-loading"
       data-prevent-double-submit
+      data-import-loading-form
+      data-progress-target="#analysis-loading"
       novalidate>
   {% csrf_token %}
   {% for field in form %}
     {% include "components/form_field.html" with field=field %}
   {% endfor %}
   <div class="flex-row">
-    <button type="submit" class="btn btn--primary">
+    <button type="submit" class="btn btn--primary" data-loading-text="Analyzing Resume...">
       <span class="btn-spinner" aria-hidden="true"></span>
-      <span>Run Analysis</span>
+      <span data-btn-label>Run Analysis</span>
     </button>
-    <span id="analysis-loading" class="htmx-indicator" role="status">
-      Analyzing with AI provider... please wait.
-    </span>
+  </div>
+
+  <div id="analysis-loading" class="import-progress-panel htmx-indicator" role="status" aria-live="polite" hidden>
+    <div class="import-progress-head">
+      <span class="import-ring" aria-hidden="true"></span>
+      <div>
+        <strong>Analyzing your resume with AI...</strong>
+        <div class="muted" style="font-size: 0.84rem;">Scoring ATS readability, skills, projects, experience, and impact metrics.</div>
+      </div>
+    </div>
+    <div class="import-progress-bar" aria-hidden="true">
+      <div class="import-progress-bar__fill"></div>
+    </div>
+    <div class="import-steps">
+      <span class="import-step is-active" data-import-step>1. Reading resume sections</span>
+      <span class="import-step" data-import-step>2. Evaluating 7 rubric scores</span>
+      <span class="import-step" data-import-step>3. Building review &amp; recommendations</span>
+    </div>
   </div>
 </form>

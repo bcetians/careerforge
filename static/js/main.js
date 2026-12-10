@@ -193,33 +193,92 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // 7. Animated Import Progress Feedback (e.g., BCETHub portfolio sync)
-  document.querySelectorAll("[data-import-loading-form]").forEach(function (form) {
-    form.addEventListener("submit", function () {
+  // 7. Animated Progress Feedback (BCETHub Import, Resume Upload/OCR, Analyze, Enhance, Job Match)
+  function startProgressSteps(panel) {
+    if (!panel) return;
+    panel.hidden = false;
+    const steps = Array.from(panel.querySelectorAll("[data-import-step]"));
+    if (steps.length > 0) {
+      let idx = 0;
+      steps.forEach(function (step, i) {
+        step.classList.toggle("is-active", i === 0);
+      });
+      if (panel._cfStepTimer) window.clearInterval(panel._cfStepTimer);
+      panel._cfStepTimer = window.setInterval(function () {
+        idx = Math.min(idx + 1, steps.length - 1);
+        steps.forEach(function (step, i) {
+          step.classList.toggle("is-active", i === idx);
+        });
+      }, 1100);
+    }
+  }
+
+  function stopProgressSteps(panel) {
+    if (!panel) return;
+    if (panel._cfStepTimer) {
+      window.clearInterval(panel._cfStepTimer);
+      panel._cfStepTimer = null;
+    }
+    if (!panel.classList.contains("htmx-indicator")) {
+      panel.hidden = true;
+    }
+  }
+
+  function bindLoadingForms(root) {
+    (root || document).querySelectorAll("[data-import-loading-form]").forEach(function (form) {
+      if (form.dataset.cfLoaderBound === "true") return;
+      form.dataset.cfLoaderBound = "true";
       const targetSel = form.getAttribute("data-progress-target");
-      const panel = targetSel ? document.querySelector(targetSel) : form.querySelector(".import-progress-panel");
-      const btn = form.querySelector('button[type="submit"]');
-      if (btn) {
-        btn.classList.add("is-loading");
-        const label = btn.querySelector("[data-btn-label]");
-        if (label) {
-          label.textContent = btn.getAttribute("data-loading-text") || "Importing...";
-        }
+      function getPanel() {
+        return targetSel ? document.querySelector(targetSel) : form.querySelector(".import-progress-panel");
       }
-      if (panel) {
-        panel.hidden = false;
-        const steps = Array.from(panel.querySelectorAll("[data-import-step]"));
-        if (steps.length > 0) {
-          let idx = 0;
-          steps[0].classList.add("is-active");
-          window.setInterval(function () {
-            idx = Math.min(idx + 1, steps.length - 1);
-            steps.forEach(function (step, i) {
-              step.classList.toggle("is-active", i === idx);
+
+      function activateLoader(e) {
+        const panel = getPanel();
+        const submitter = e && e.submitter ? e.submitter : form.querySelector('button[type="submit"]');
+        if (submitter) {
+          submitter.classList.add("is-loading");
+          const label = submitter.querySelector("[data-btn-label]");
+          if (label) {
+            if (!label.dataset.originalText) label.dataset.originalText = label.textContent;
+            label.textContent = submitter.getAttribute("data-loading-text") || "Working...";
+          }
+        }
+        startProgressSteps(panel);
+
+        // Reset loader cleanly for file-download forms that stay on the same page
+        const resetMs = parseInt(form.getAttribute("data-auto-reset-loading") || "0", 10);
+        if (resetMs > 0) {
+          window.setTimeout(function () {
+            form.dataset.submitting = "false";
+            form.querySelectorAll('button[type="submit"]').forEach(function (btn) {
+              btn.classList.remove("is-loading");
+              btn.removeAttribute("aria-disabled");
+              const lbl = btn.querySelector("[data-btn-label]");
+              if (lbl && lbl.dataset.originalText) lbl.textContent = lbl.dataset.originalText;
             });
-          }, 950);
+            stopProgressSteps(panel);
+          }, resetMs);
         }
       }
+
+      form.addEventListener("submit", activateLoader);
+      form.addEventListener("htmx:beforeRequest", activateLoader);
+      form.addEventListener("htmx:afterRequest", function () {
+        const panel = getPanel();
+        stopProgressSteps(panel);
+        form.querySelectorAll('button[type="submit"]').forEach(function (btn) {
+          btn.classList.remove("is-loading");
+          btn.removeAttribute("aria-disabled");
+          const lbl = btn.querySelector("[data-btn-label]");
+          if (lbl && lbl.dataset.originalText) lbl.textContent = lbl.dataset.originalText;
+        });
+      });
     });
+  }
+
+  bindLoadingForms(document);
+  document.body.addEventListener("htmx:afterSwap", function (e) {
+    bindLoadingForms(e.detail && e.detail.target ? e.detail.target : document);
   });
 });

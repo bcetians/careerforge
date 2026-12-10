@@ -18,13 +18,13 @@
   <p class="muted" style="font-size: 0.9rem;">
     Suggestions only rephrase facts already in your resume and will ask for real metrics instead of inventing numbers.
   </p>
-  <form method="post" data-prevent-double-submit class="flex-row">
+  <form method="post" data-prevent-double-submit data-import-loading-form data-progress-target="#enhance-progress" class="flex-row">
     {% csrf_token %}
     <div>
       <label class="form-label" for="id_provider">Provider</label>
       <select name="provider" id="id_provider" class="form-control" data-provider-select="true">
+        <option value="groq" {% if default_provider == 'groq' or not default_provider %}selected{% endif %}>Groq</option>
         <option value="gemini" {% if default_provider == 'gemini' %}selected{% endif %}>Google Gemini</option>
-        <option value="groq" {% if default_provider == 'groq' %}selected{% endif %}>Groq</option>
       </select>
     </div>
     <div>
@@ -36,12 +36,29 @@
       </select>
     </div>
     <div style="align-self: end;">
-      <button type="submit" class="btn btn--primary">
+      <button type="submit" class="btn btn--primary" data-loading-text="Generating Suggestions...">
         <span class="btn-spinner" aria-hidden="true"></span>
-        <span>Generate Before/After Suggestions</span>
+        <span data-btn-label>Generate Before/After Suggestions</span>
       </button>
     </div>
   </form>
+  <div id="enhance-progress" class="import-progress-panel" role="status" aria-live="polite" hidden>
+    <div class="import-progress-head">
+      <span class="import-ring" aria-hidden="true"></span>
+      <div>
+        <strong>Crafting Before/After Suggestions...</strong>
+        <div class="muted" style="font-size: 0.84rem;">Evaluating resume bullets and generating safe rewrite suggestions.</div>
+      </div>
+    </div>
+    <div class="import-progress-bar" aria-hidden="true">
+      <div class="import-progress-bar__fill"></div>
+    </div>
+    <div class="import-steps">
+      <span class="import-step is-active" data-import-step>1. Inspecting resume entries</span>
+      <span class="import-step" data-import-step>2. Generating rewrites</span>
+      <span class="import-step" data-import-step>3. Preparing review cards</span>
+    </div>
+  </div>
 </section>
 
 <div class="stack">

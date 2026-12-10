@@ -49,15 +49,15 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=20261206f">
-  <link rel="stylesheet" href="{% static 'css/skeuomorphic.css' %}?v=20261206f">
-  <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261206f">
-  <link rel="stylesheet" href="{% static 'css/layout.css' %}?v=20261206f">
-  <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261206f">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=20261206g">
+  <link rel="stylesheet" href="{% static 'css/skeuomorphic.css' %}?v=20261206g">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261206g">
+  <link rel="stylesheet" href="{% static 'css/layout.css' %}?v=20261206g">
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261206g">
   {% block extra_css %}{% endblock %}
   <script src="{% static 'js/htmx.min.js' %}" defer></script>
-  <script src="{% static 'js/guest-storage.js' %}?v=20261206f" defer></script>
-  <script src="{% static 'js/main.js' %}?v=20261206f" defer></script>
+  <script src="{% static 'js/guest-storage.js' %}?v=20261206g" defer></script>
+  <script src="{% static 'js/main.js' %}?v=20261206g" defer></script>
 </head>
 <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
       data-guest-mode="{% if is_guest_mode %}true{% else %}false{% endif %}"
